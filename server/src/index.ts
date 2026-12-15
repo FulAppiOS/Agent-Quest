@@ -321,6 +321,8 @@ setInterval(() => {
 // --- Start ---
 const server = Bun.serve({
   port: PORT,
+  // Loopback only unless LAN mode is on (Bun defaults to 0.0.0.0).
+  hostname: LAN_ENABLED ? '0.0.0.0' : '127.0.0.1',
   fetch(req, server) {
     // WebSocket upgrade
     if (new URL(req.url).pathname === '/ws') {
